@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Proposal</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+    header {
+      padding: 40px 20px 20px;
+    }
+    header h1 {
+      font-size: 2.2rem;
+      animation: fadeIn 2s ease-in-out;
+    }
+    header p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    /* Floating hearts background */
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      font-size: 24px;
+      color: rgba(255,255,255,0.8);
+      animation: floatUp 6s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+
+    /* Box for animation */
+    .animation-box {
+      margin: 20px auto;
+      width: 280px;
+      height: 280px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      animation: popIn 1.5s ease-in-out;
+    }
+    .animation-box img {
+      width: 220px;
+      height: auto;
+      animation: bounce 2s infinite;
+    }
+
+    /* Buttons */
+    .buttons {
+      margin-top: 25px;
+    }
+    .btn {
+      background: #fff5b7;
+      color: #333;
+      border: none;
+      padding: 12px 25px;
+      margin: 10px;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #ffe08c;
+      transform: scale(1.1);
+    }
+    #noBtn {
+      position: relative;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    @keyframes popIn {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.8rem; }
+      .animation-box { width: 220px; height: 220px; }
+      .animation-box img { width: 180px; }
+      .btn { font-size: 1rem; padding: 10px 20px; }
+    }
+
+    /* Input screen */
+    #introScreen {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+      text-align: center;
+    }
+    #introScreen input {
+      padding: 12px;
+      font-size: 1rem;
+      border-radius: 25px;
+      border: none;
+      outline: none;
+      width: 70%;
+      margin: 15px 0;
+      text-align: center;
+    }
+    #introScreen button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background: #fff5b7;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Intro Screen -->
+  <div id="introScreen">
+    <h1>Hi there 💖</h1>
+    <p>What's your name?</p>
+    <input type="text" id="nameInput" placeholder="Enter your name">
+    <button onclick="startProposal()">Next ➡️</button>
+  </div>
+
+  <!-- Proposal Page -->
+  <div id="proposalPage" style="display:none;">
+    <header>
+      <h1 id="greeting"></h1>
+      <p>You make my world brighter 🌸</p>
+    </header>
+
+    <div class="animation-box">
+      <img src="https://pin.it/2vWpJXFkb" alt="Bubu Dudu">
+    </div>
+
+    <h2>Will you be mine forever? 💖</h2>
+
+    <div class="buttons">
+      <button class="btn" onclick="yesClick()">Yes 💕</button>
+      <button class="btn" id="noBtn">No 😅</button>
+    </div>
+  </div>
+
+  <!-- Music -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Show proposal page after entering name
+    function startProposal() {
+      const name = document.getElementById("nameInput").value;
+      if(name.trim() === "") {
+        alert("Please enter your name 😊");
+        return;
+      }
+      document.getElementById("introScreen").style.display = "none";
+      document.getElementById("proposalPage").style.display = "block";
+      document.getElementById("greeting").innerText = "💌 Hey " + name + "... I have something to say 💌";
+
+      // Play music
+      document.getElementById("bgMusic").play();
+
+      // Floating hearts background
+      setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }, 800);
+    }
+
+    // No button escape
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", () => {
+      noBtn.style.position = "absolute";
+      noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+      noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+    });
+
+    // Yes button effect
+    function yesClick() {
+      for(let i=0; i<30; i++) {
+        let confetti = document.createElement("div");
+        confetti.innerText = "🎉";
+        confetti.style.position = "fixed";
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.top = "-20px";
+        confetti.style.fontSize = "24px";
+        confetti.style.animation = "fall 3s linear forwards";
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 3000);
+      }
+      alert("Yay! ❤️ You're mine forever!");
+    }
+
+    // Confetti falling animation
+    const style = document.createElement('style');
+    style.innerHTML = `
+      @keyframes fall {
+        to { transform: translateY(100vh); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+
+</body>
+</html>
